@@ -561,6 +561,125 @@
           </form>
         </article>
       </section>
+
+      <section
+        id="meteo"
+        class="scroll-mt-24 bg-white border border-gray-200 rounded-xl p-5"
+      >
+        <h2 class="text-2xl font-bold text-green-900">Météo de la pépinière</h2>
+        <p class="text-sm text-gray-500 mt-1">
+          Consultez les conditions météo et les conseils d’entretien.
+        </p>
+
+        <form
+          action="#meteo"
+          method="get"
+          class="flex flex-wrap items-end mt-4"
+        >
+          <div class="w-full md:w-1/3 p-2">
+            <label for="ville" class="block text-sm font-medium mb-2"
+              >Ville</label
+            >
+            <select
+              id="ville"
+              name="ville"
+              aria-describedby="meteo-help"
+              class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2"
+            >
+              <option>Rabat</option>
+              <option>Youssoufia</option>
+              <option>Nador</option>
+              <option selected>Safi</option>
+              <option>Casablanca</option>
+              <option>Agadir</option>
+              <option>Marrakech</option>
+              <option>Meknès</option>
+              <option>Berkane</option>
+            </select>
+          </div>
+
+          <div class="w-full md:w-1/3 p-2">
+            <label for="recherche-ville" class="block text-sm font-medium mb-2">
+              Autre ville
+            </label>
+            <input
+              id="recherche-ville"
+              name="recherche"
+              type="text"
+              minlength="2"
+              placeholder="Entrez une ville..."
+              aria-describedby="meteo-help"
+              class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2"
+            />
+          </div>
+
+          <div class="p-2">
+            <button
+              type="submit"
+              class="bg-green-900 text-white rounded-lg px-4 py-2 focus:ring-2"
+            >
+              Chercher
+            </button>
+          </div>
+        </form>
+
+        <p id="meteo-help" class="text-sm text-gray-500 mt-2">
+          Choisissez une ville ou saisissez son nom.
+        </p>
+
+        <article aria-label="Conditions météo à Safi" class="mt-4">
+          <div class="flex flex-wrap">
+            <div class="w-1/2 lg:w-1/4 p-2">
+              <div class="bg-green-50 rounded-lg p-3">
+                <h3 class="text-sm text-gray-500">Ville</h3>
+                <p class="font-bold text-green-900 mt-2">Safi</p>
+              </div>
+            </div>
+
+            <div class="w-1/2 lg:w-1/4 p-2">
+              <div class="bg-green-50 rounded-lg p-3">
+                <h3 class="text-sm text-gray-500">Température</h3>
+                <p class="font-bold text-green-900 mt-2">18 °C</p>
+              </div>
+            </div>
+
+            <div class="w-1/2 lg:w-1/4 p-2">
+              <div class="bg-green-50 rounded-lg p-3">
+                <h3 class="text-sm text-gray-500">Vent</h3>
+                <p class="font-bold text-green-900 mt-2">14 km/h</p>
+              </div>
+            </div>
+
+            <div class="w-1/2 lg:w-1/4 p-2">
+              <div class="bg-green-50 rounded-lg p-3">
+                <h3 class="text-sm text-gray-500">Précipitations</h3>
+                <p class="font-bold text-green-900 mt-2">6 mm</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-green-100 text-green-900 rounded-lg p-4 mt-3">
+            <h3 class="font-bold">Conseil d’entretien</h3>
+            <p class="text-sm mt-1">
+              Risque de pluie : réduisez l’arrosage extérieur.
+            </p>
+          </div>
+        </article>
+
+        <div class="mt-4">
+          <p role="status" aria-live="polite" class="text-gray-500 mt-2">
+            Chargement de la météo...
+          </p>
+
+          <p
+            role="alert"
+            aria-live="assertive"
+            class="bg-red-50 text-red-700 rounded-lg p-3 mt-2"
+          >
+            Ville introuvable ou erreur réseau. Veuillez réessayer.
+          </p>
+        </div>
+      </section>
     </main>
 
     <footer class="border-gray-200">

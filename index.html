@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FloraDesk — Gestion de pépinière</title>
+    <script src="/Js/app.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body class="group bg-gray-50 text-gray-800">
+    <header class="fixed top-0 left-0 w-full bg-white border-gray-200">
+      <div class=" mx-auto h-20 px-4 flex items-center">
+        <div class="flex-1 min-w-0">
+          <a href="#tableau">
+            <img
+              src="./Data/images/Logo FloraDesk aux feuilles vertes.png"
+              alt="FloraDesk — Gestion de pépinière"
+              class="w-48 max-w-full object-contain"
+            />
+          </a>
+        </div>
+
+        <nav aria-label="Navigation principale" class="px-2">
+          <ul
+            class="flex items-center gap-2 font-bold sm:gap-6 sm:text-base"
+          >
+            <li>
+              <a
+                href="#tableau"
+                class="text-green-900 "
+              >
+                Tableau de bord
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="#inventaire"
+                class="text-gray-500 "
+              >
+                Inventaire
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="#meteo"
+                class="text-gray-500 "
+              >
+                Météo
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="flex-1 min-w-0" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 pt-24 pb-8">
+      <section id="tableau" class="scroll-mt-24 mb-10">
+        <div class="bg-green-900 text-white rounded-xl p-8">
+          <p class="text-sm text-green-100">GESTION DE PÉPINIÈRE</p>
+
+          <h1 class="text-3xl font-bold mt-2">
+            Votre pépinière, en un coup d’œil
+          </h1>
+
+          <p class="text-green-100 mt-3">
+            Gérez vos plantes, consultez vos stocks et préparez votre journée.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap mt-4">
+          <div class="w-full sm:w-1/2 lg:w-1/4 p-2">
+            <article class="bg-white border border-gray-200 rounded-xl p-5">
+              <h2 class="text-sm text-gray-500">Références</h2>
+              <p class="text-2xl font-bold text-green-900 mt-2">0</p>
+              <p class="text-sm text-gray-500 mt-2">Plantes du catalogue</p>
+            </article>
+          </div>
+
+          <div class="w-full sm:w-1/2 lg:w-1/4 p-2">
+            <article class="bg-white border border-gray-200 rounded-xl p-5">
+              <h2 class="text-sm text-gray-500">Plantes en stock</h2>
+              <p class="text-2xl font-bold text-green-900 mt-2">0</p>
+              <p class="text-sm text-gray-500 mt-2">Unités disponibles</p>
+            </article>
+          </div>
+
+          <div class="w-full sm:w-1/2 lg:w-1/4 p-2">
+            <article class="bg-white border border-gray-200 rounded-xl p-5">
+              <h2 class="text-sm text-gray-500">Valeur du stock</h2>
+              <p class="text-2xl font-bold text-green-900 mt-2">0 DH</p>
+              <p class="text-sm text-gray-500 mt-2">Valeur totale estimée</p>
+            </article>
+          </div>
+
+          <div class="w-full sm:w-1/2 lg:w-1/4 p-2">
+            <article class="bg-white border border-gray-200 rounded-xl p-5">
+              <h2 class="text-sm text-gray-500">Stocks critiques</h2>
+              <p class="text-2xl font-bold text-red-700 mt-2">0</p>
+              <p class="text-sm text-gray-500 mt-2">
+                Quantité de 5 unités ou moins
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <article class="bg-white border border-gray-200 rounded-xl p-5 mt-4">
+          <h2 class="text-xl font-bold text-green-900">
+            Plantes à réapprovisionner
+          </h2>
+
+          <ul class="list-disc pl-5 my-3 space-y-1">
+            <li>Basilic Pourpre : 1 unité</li>
+            <li>Ciboulette Commune : 4 unités</li>
+            <li>Sauge Officinale : 0 unité</li>
+          </ul>
+
+          <a href="#inventaire" class="text-green-900 underline focus:ring-2">
+            Consulter l’inventaire
+          </a>
+        </article>
+      </section>
+    </main>
+
+    <footer class="border-gray-200">
+      <div
+        class="max-w-6xl mx-auto p-4 flex flex-wrap justify-between gap-2 text-sm text-gray-500"
+      >
+        <p>© 2026 FloraDesk</p>
+        <p>Gestion de pépinière et météo agricole</p>
+      </div>
+    </footer>
+  </body>
+</html>

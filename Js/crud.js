@@ -78,13 +78,13 @@ export function initialiserGestion(plantes) {
     }
     const nouvellePlante = {
       id: crypto.randomUUID(),
-      name: nom.value,
-      scientificName: scientifique.value,
+      name: nom.value.trim(),
+      scientificName: scientifique.value.trim(),
       category: categorie.value,
       exposition: exposition.value,
       quantity: Number(quantite.value),
       price: Number(prix.value),
-      image: image.value,
+      image: image.value.trim(),
     };
     plantes.push(nouvellePlante);
     actualiser();

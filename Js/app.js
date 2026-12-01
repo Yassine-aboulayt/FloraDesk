@@ -1,0 +1,5 @@
+import { chargerPlantes } from "./inventory.js";
+import { afficherPlantes } from "./ui.js";
+
+const plantes = await chargerPlantes();
+afficherPlantes(plantes);

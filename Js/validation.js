@@ -1,4 +1,4 @@
-const regexNom = /^[a-zA-ZÀ-ÿ ]{2,}$/;
+const regexNom = /^\p{L}+(?:[ '’-]\p{L}+)*$/u;
 const regexQuantite = /^[0-9]+$/;
 const regexPrix = /^\d+([,.]\d+)?$/;
 const regexImage = /^https?:\/\/\S+$/;
@@ -18,7 +18,8 @@ const expositions = [
 ];
 
 export function validerNom(nom) {
-  return regexNom.test(nom.trim());
+  const valeur = nom.trim();
+  return regexNom.test(valeur) && valeur.replace(/[^\p{L}]/gu, "").length >= 2;
 }
 export function validerQuantite(quantite) {
   return regexQuantite.test(quantite.trim());

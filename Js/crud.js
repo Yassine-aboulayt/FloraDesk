@@ -1,0 +1,94 @@
+import {
+  validerNom,
+  validerQuantite,
+  validerPrix,
+  validerImage,
+  validerCategorie,
+  validerExposition,
+} from "./validation.js";
+import { ouvrirEdition, fermerEdition } from "./ui.js";
+import { afficherPlantes } from "./ui.js";
+
+const formulaire = document.getElementById("form-plante");
+const liste = document.getElementById("liste-plantes");
+const nom = document.getElementById("edit-name");
+const scientifique = document.getElementById("edit-scientific");
+const categorie = document.getElementById("edit-category");
+const exposition = document.getElementById("edit-exposure");
+const quantite = document.getElementById("edit-quantity");
+const prix = document.getElementById("edit-price");
+const image = document.getElementById("edit-image");
+
+function effacerErreurs() {
+  formulaire.querySelectorAll('[id$="-error"]').forEach((erreur) => {
+    erreur.textContent = "";
+  });
+}
+function afficherErreur(champ, texte) {
+  document.getElementById(champ.id + "-error").textContent = texte;
+}
+export function initialiserGestion(plantes) {
+  let planteSelectionnee = null;
+  const boutonAjouter = document.getElementById("ajouter-plante");
+  boutonAjouter.disabled = false;
+
+  function actualiser() {
+    afficherPlantes(plantes);
+  }
+
+  boutonAjouter.addEventListener("click", () => {
+    planteSelectionnee = null;
+    formulaire.reset();
+    effacerErreurs();
+    ouvrirEdition("Ajouter une plante");
+  });
+  document
+    .getElementById("annuler-plante")
+    .addEventListener("click", fermerEdition);
+
+  formulaire.addEventListener("submit", (evenement) => {
+    evenement.preventDefault();
+    effacerErreurs();
+    if (!validerNom(nom.value)) {
+      afficherErreur(nom, "Le nom doit contenir au moins deux lettres.");
+      return;
+    }
+    if (!validerCategorie(categorie.value)) {
+      afficherErreur(categorie, "Choisissez une catégorie valide.");
+      return;
+    }
+    if (!validerExposition(exposition.value)) {
+      afficherErreur(exposition, "Choisissez une exposition valide.");
+      return;
+    }
+    if (!validerQuantite(quantite.value)) {
+      afficherErreur(
+        quantite,
+        "La quantité doit être un entier positif ou nul.",
+      );
+      return;
+    }
+    if (!validerPrix(prix.value)) {
+      afficherErreur(prix, "Le prix doit être supérieur à zéro.");
+      return;
+    }
+    if (!validerImage(image.value)) {
+      afficherErreur(image, "Saisissez une URL HTTP ou HTTPS valide.");
+      return;
+    }
+    const nouvellePlante = {
+      id: crypto.randomUUID(),
+      name: nom.value,
+      scientificName: scientifique.value,
+      category: categorie.value,
+      exposition: exposition.value,
+      quantity: Number(quantite.value),
+      price: Number(prix.value),
+      image: image.value,
+    };
+    plantes.push(nouvellePlante);
+    actualiser();
+    formulaire.reset();
+    fermerEdition();
+  });
+}

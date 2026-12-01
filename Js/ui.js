@@ -36,3 +36,13 @@ export function afficherPlantes(plantes) {
     liste.append(carte);
   }
 }
+export function ouvrirEdition(titre) {
+  document.getElementById("edit-title").textContent = titre;
+  const panneau = document.getElementById("edition-plante");
+  panneau.hidden = false;
+  panneau.scrollIntoView({ behavior: "smooth", block: "center" });
+  document.getElementById("edit-name").focus({ preventScroll: true });
+}
+export function fermerEdition() {
+  document.getElementById("edition-plante").hidden = true;
+}

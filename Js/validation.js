@@ -22,10 +22,10 @@ export function validerNom(nom) {
   return regexNom.test(valeur) && valeur.replace(/[^\p{L}]/gu, "").length >= 2;
 }
 export function validerQuantite(quantite) {
-  return regexQuantite.test(quantite.trim());
+  return regexQuantite.test(quantite.trim()) && Number.isSafeInteger(Number(quantite));
 }
 export function validerPrix(prix) {
-  return Number(prix) > 0 && regexPrix.test(prix.trim());
+  return Number.isFinite(Number(prix)) && Number(prix) > 0 && regexPrix.test(prix.trim());
 }
 export function validerImage(image) {
   return image.trim() === "" || regexImage.test(image.trim());

@@ -31,6 +31,7 @@ export function afficherPlantes(plantes) {
       Number(plante.price).toFixed(2) + " DH";
     carte.querySelector('[data-field="quantite"]').textContent =
       "Stock : " + plante.quantity;
+    carte.querySelector('[data-field="critique"]').hidden = plante.quantity > 5;
     carte.querySelector(".edit-btn").dataset.id = plante.id;
     carte.querySelector(".delete-btn").dataset.id = plante.id;
     liste.append(carte);

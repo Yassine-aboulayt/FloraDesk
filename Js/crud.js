@@ -1,3 +1,4 @@
+import { afficherStatistiques } from "./dashboard.js";
 import {
   validerNom,
   validerQuantite,
@@ -34,6 +35,7 @@ export function initialiserGestion(plantes) {
 
   function actualiser() {
     afficherPlantes(plantes);
+    afficherStatistiques(plantes);
   }
 
   liste.addEventListener("click", (evenement) => {

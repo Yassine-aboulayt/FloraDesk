@@ -75,3 +75,50 @@ export function render(plants) {
     document.querySelector("#nombre-plantes").textContent = `${plantes.length} plantes`;
     document.querySelector("#etat-vide").textContent = "Aucune plante à afficher. Ajoutez une plante ou changez les filtres.";
 }
+export function stats(plants) {
+    const values = document.querySelectorAll("#tableau article p.text-2xl"
+);
+const stock = plants.reduce((total, plant)=>{
+    return total + plant.quantity;
+}, 0);
+const value = plants.reduce((total, plant)=>{
+    return total + plant.price * plant.quantity;
+}, 0);
+
+value[0].textContent = plants.length;
+value[1].textContent = stock;
+value[2].textContent = `${value} DH`;
+}
+
+export function critical(plants){
+    const low = plants.filter(plant => plant.quantity <= 5);
+    const values = document.querySelectorAll("##tableau article p.text-2xl");
+    values[3].textContent = low.length;
+    let html = "";
+
+    low.forEach((plant, i)=>{
+        if (i<4){
+            document.querySelector("#stock-" + i).textContent = `${plant.name} : ${plant.quantity} unite(s)`
+        }
+    });
+}
+
+export function open(plant) {
+    document.querySelectorAll("#form-plante input, #form-plante select").forEach(field=>{
+        field.value = "";
+    });
+    document.querySelector("#edit-title").textContent = "Ajouter une plante";
+    document.querySelector("#edit-quantity").value = "0";
+    if(plant){
+        document.querySelector("#edit-title").textContent = "Modifier une plante";
+        document.querySelector("#edit-name").value = plant.name;
+        document.querySelector("#edit-scientific").value = plant.scientificName || "";
+        document.querySelector("#edit-category").value = plant.category;
+        document.querySelector("#edit-exposure").value = plant.exposition;
+        document.querySelector("#edit-quantity").value = plant.quantity;
+        document.querySelector("#edit-price").value = plant.price;
+        document.querySelector("#edit-image").value = plant.image || "";
+    }
+    document.querySelector("#edition-plante").hidden = false;
+    document.querySelector("#edit-name").focus();
+}

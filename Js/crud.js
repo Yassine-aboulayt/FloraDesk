@@ -54,6 +54,22 @@ export function initialiserGestion(plantes) {
     ouvrirEdition("Modifier une plante");
   });
 
+  liste.addEventListener("click", (evenement) => {
+    const bouton = evenement.target.closest(".delete-btn");
+    if (!bouton) return;
+    const planteASupprimer = plantes.find(
+      (plante) => String(plante.id) === bouton.dataset.id,
+    );
+    if (!planteASupprimer) return;
+    if (!confirm("Supprimer " + planteASupprimer.name + " ?")) return;
+    const index = plantes.findIndex(
+      (plante) => plante.id === planteASupprimer.id,
+    );
+    if (index === -1) return;
+    plantes.splice(index, 1);
+    actualiser();
+  });
+
   boutonAjouter.addEventListener("click", () => {
     planteSelectionnee = null;
     formulaire.reset();

@@ -36,6 +36,24 @@ export function initialiserGestion(plantes) {
     afficherPlantes(plantes);
   }
 
+  liste.addEventListener("click", (evenement) => {
+    const bouton = evenement.target.closest(".edit-btn");
+    if (!bouton) return;
+    planteSelectionnee = plantes.find(
+      (plante) => String(plante.id) === bouton.dataset.id,
+    );
+    if (!planteSelectionnee) return;
+    effacerErreurs();
+    nom.value = planteSelectionnee.name;
+    scientifique.value = planteSelectionnee.scientificName || "";
+    categorie.value = planteSelectionnee.category;
+    exposition.value = planteSelectionnee.exposition;
+    quantite.value = planteSelectionnee.quantity;
+    prix.value = planteSelectionnee.price;
+    image.value = planteSelectionnee.image || "";
+    ouvrirEdition("Modifier une plante");
+  });
+
   boutonAjouter.addEventListener("click", () => {
     planteSelectionnee = null;
     formulaire.reset();
@@ -86,7 +104,17 @@ export function initialiserGestion(plantes) {
       price: Number(prix.value),
       image: image.value.trim(),
     };
-    plantes.push(nouvellePlante);
+    if (planteSelectionnee === null) {
+      plantes.push(nouvellePlante);
+    } else {
+      planteSelectionnee.name = nouvellePlante.name;
+      planteSelectionnee.scientificName = nouvellePlante.scientificName;
+      planteSelectionnee.category = nouvellePlante.category;
+      planteSelectionnee.exposition = nouvellePlante.exposition;
+      planteSelectionnee.quantity = nouvellePlante.quantity;
+      planteSelectionnee.price = nouvellePlante.price;
+      planteSelectionnee.image = nouvellePlante.image;
+    }
     actualiser();
     formulaire.reset();
     fermerEdition();

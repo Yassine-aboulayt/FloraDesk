@@ -28,7 +28,16 @@ export function validerPrix(prix) {
   return Number.isFinite(Number(prix)) && Number(prix) > 0 && regexPrix.test(prix.trim());
 }
 export function validerImage(image) {
-  return image.trim() === "" || regexImage.test(image.trim());
+  const valeur = image.trim();
+  if (valeur === "") return true;
+  if (!regexImage.test(valeur)) return false;
+  try {
+    const url = new URL(valeur);
+    return (url.protocol === "http:" || url.protocol === "https:") &&
+      url.hostname !== "" && url.username === "" && url.password === "";
+  } catch {
+    return false;
+  }
 }
 export function validerCategorie(categorie) {
   return categories.includes(categorie);

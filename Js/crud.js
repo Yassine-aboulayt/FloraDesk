@@ -66,6 +66,12 @@ export function initialiserGestion(plantes) {
       (plante) => plante.id === planteASupprimer.id,
     );
     if (index === -1) return;
+    if (planteSelectionnee === planteASupprimer) {
+      planteSelectionnee = null;
+      formulaire.reset();
+      effacerErreurs();
+      fermerEdition();
+    }
     plantes.splice(index, 1);
     actualiser();
   });

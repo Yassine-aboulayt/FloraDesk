@@ -35,16 +35,20 @@ export async function chercherMeteo(latitude, longitude) {
     precipitation: donnees.daily.precipitation_sum[0],
   };
 }
+let derniereRecherche = 0;
 export async function afficherMeteo(ville) {
+  const recherche = ++derniereRecherche;
   try {
     chargement.hidden = false;
     erreur.hidden = true;
     contenu.hidden = true;
     const coordonnees = await chercherCoordonnees(ville);
+    if (recherche !== derniereRecherche) return;
     const meteo = await chercherMeteo(
       coordonnees.latitude,
       coordonnees.longitude,
     );
+    if (recherche !== derniereRecherche) return;
     valeurs[0].textContent = ville;
     valeurs[1].textContent = meteo.temperature_2m + " °C";
     valeurs[2].textContent = meteo.wind_speed_10m + " km/h";
@@ -62,11 +66,12 @@ export async function afficherMeteo(ville) {
       conseil.textContent = "Bonnes conditions pour l'entretien des plantes.";
     contenu.hidden = false;
   } catch (probleme) {
+    if (recherche !== derniereRecherche) return;
     erreur.textContent = probleme.message;
     erreur.hidden = false;
     contenu.hidden = true;
   } finally {
-    chargement.hidden = true;
+    if (recherche === derniereRecherche) chargement.hidden = true;
   }
 }
 export function initialiserMeteo() {

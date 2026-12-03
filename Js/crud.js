@@ -23,10 +23,14 @@ const image = document.getElementById("edit-image");
 function effacerErreurs() {
   formulaire.querySelectorAll('[id$="-error"]').forEach((erreur) => {
     erreur.textContent = "";
+    const champ = document.getElementById(erreur.id.replace(/-error$/, ""));
+    if (champ) champ.removeAttribute("aria-invalid");
   });
 }
 function afficherErreur(champ, texte) {
   document.getElementById(champ.id + "-error").textContent = texte;
+  if (texte) champ.setAttribute("aria-invalid", "true");
+  else champ.removeAttribute("aria-invalid");
 }
 export function initialiserGestion(plantes) {
   let planteSelectionnee = null;
@@ -119,14 +123,17 @@ export function initialiserGestion(plantes) {
     effacerErreurs();
     if (!validerNom(nom.value)) {
       afficherErreur(nom, "Le nom doit contenir au moins deux lettres.");
+      document.querySelector('#form-plante [aria-invalid="true"]')?.focus();
       return;
     }
     if (!validerCategorie(categorie.value)) {
       afficherErreur(categorie, "Choisissez une catégorie valide.");
+      document.querySelector('#form-plante [aria-invalid="true"]')?.focus();
       return;
     }
     if (!validerExposition(exposition.value)) {
       afficherErreur(exposition, "Choisissez une exposition valide.");
+      document.querySelector('#form-plante [aria-invalid="true"]')?.focus();
       return;
     }
     if (!validerQuantite(quantite.value)) {
@@ -134,14 +141,17 @@ export function initialiserGestion(plantes) {
         quantite,
         "La quantité doit être un entier positif ou nul.",
       );
+      document.querySelector('#form-plante [aria-invalid="true"]')?.focus();
       return;
     }
     if (!validerPrix(prix.value)) {
       afficherErreur(prix, "Le prix doit être supérieur à zéro.");
+      document.querySelector('#form-plante [aria-invalid="true"]')?.focus();
       return;
     }
     if (!validerImage(image.value)) {
       afficherErreur(image, "Saisissez une URL HTTP ou HTTPS valide.");
+      document.querySelector('#form-plante [aria-invalid="true"]')?.focus();
       return;
     }
     const nouvellePlante = {

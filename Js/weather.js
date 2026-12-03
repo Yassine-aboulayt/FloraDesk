@@ -13,8 +13,11 @@ export async function chercherCoordonnees(ville) {
   );
   if (!reponse.ok) throw new Error("Erreur HTTP " + reponse.status);
   const donnees = await reponse.json();
-  if (!donnees.results || donnees.results.length === 0)
+  if (!Array.isArray(donnees.results) || donnees.results.length === 0)
     throw new Error("Ville introuvable");
+  if (!Number.isFinite(donnees.results[0]?.latitude) ||
+      !Number.isFinite(donnees.results[0]?.longitude))
+    throw new Error("Coordonnées météo indisponibles");
   return {
     latitude: donnees.results[0].latitude,
     longitude: donnees.results[0].longitude,
@@ -30,6 +33,10 @@ export async function chercherMeteo(latitude, longitude) {
   );
   if (!reponse.ok) throw new Error("Erreur HTTP " + reponse.status);
   const donnees = await reponse.json();
+  if (!Number.isFinite(donnees.current?.temperature_2m) ||
+      !Number.isFinite(donnees.current?.wind_speed_10m) ||
+      !Number.isFinite(donnees.daily?.precipitation_sum?.[0]))
+    throw new Error("Données météo incomplètes");
   return {
     ...donnees.current,
     precipitation: donnees.daily.precipitation_sum[0],

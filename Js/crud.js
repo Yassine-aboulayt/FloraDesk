@@ -88,6 +88,32 @@ export function initialiserGestion(plantes) {
     .getElementById("annuler-plante")
     .addEventListener("click", fermerEdition);
 
+  nom.addEventListener("input", () => {
+    afficherErreur(
+      nom,
+      validerNom(nom.value)
+        ? ""
+        : "Le nom doit contenir au moins deux lettres.",
+    );
+  });
+  quantite.addEventListener("input", () => {
+    afficherErreur(
+      quantite,
+      validerQuantite(quantite.value)
+        ? ""
+        : "La quantité doit être un entier positif ou nul.",
+    );
+  });
+  prix.addEventListener("input", () => {
+    afficherErreur(
+      prix,
+      validerPrix(prix.value) ? "" : "Le prix doit être supérieur à zéro.",
+    );
+  });
+  image.addEventListener("input", () => {
+    afficherErreur(image, validerImage(image.value) ? "" : "URL invalide.");
+  });
+
   formulaire.addEventListener("submit", (evenement) => {
     evenement.preventDefault();
     effacerErreurs();

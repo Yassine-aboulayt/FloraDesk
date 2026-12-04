@@ -6,12 +6,16 @@ export async function chargerPlantes() {
 }
 
 export function sauvegarderPlantes(plantes) {
-  localStorage.setItem("floraDeskPlants", JSON.stringify(plantes));
+  try {
+    localStorage.setItem("floraDeskPlants", JSON.stringify(plantes));
+  } catch (erreur) {
+    console.warn("Impossible de sauvegarder les plantes sur cet appareil.", erreur);
+  }
 }
 export function lirePlantes() {
-  const donnees = localStorage.getItem("floraDeskPlants");
-  if (!donnees) return null;
   try {
+    const donnees = localStorage.getItem("floraDeskPlants");
+    if (!donnees) return null;
     const plantes = JSON.parse(donnees);
     if (!Array.isArray(plantes) || !plantes.every((plante) =>
       plante && typeof plante.name === "string" &&
@@ -24,8 +28,16 @@ export function lirePlantes() {
   }
 }
 export function sauvegarderVille(ville) {
-  localStorage.setItem("floraDeskCity", ville);
+  try {
+    localStorage.setItem("floraDeskCity", ville);
+  } catch (erreur) {
+    console.warn("Impossible de sauvegarder la ville sur cet appareil.", erreur);
+  }
 }
 export function lireVille() {
-  return localStorage.getItem("floraDeskCity") || "Safi";
+  try {
+    return localStorage.getItem("floraDeskCity") || "Safi";
+  } catch {
+    return "Safi";
+  }
 }

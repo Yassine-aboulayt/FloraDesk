@@ -47,3 +47,35 @@ export function ouvrirEdition(titre) {
 export function fermerEdition() {
   document.getElementById("edition-plante").hidden = true;
 }
+
+const liensNavigation = document.querySelectorAll('nav a[href^="#"]');
+const sectionsNavigation = document.querySelectorAll("main > section");
+
+function actualiserNavigation() {
+  const hauteurNavigation = document.querySelector("header").offsetHeight;
+  let sectionActive = sectionsNavigation[0].id;
+  for (const section of sectionsNavigation) {
+    if (section.getBoundingClientRect().top <= hauteurNavigation + 32) {
+      sectionActive = section.id;
+    }
+  }
+  if (
+    window.scrollY + window.innerHeight >=
+    document.documentElement.scrollHeight - 2
+  ) {
+    sectionActive = sectionsNavigation[sectionsNavigation.length - 1].id;
+  }
+  for (const lien of liensNavigation) {
+    const actif = lien.getAttribute("href") === "#" + sectionActive;
+    lien.classList.add("border-b-2", "pb-1");
+    lien.classList.toggle("border-green-800", actif);
+    lien.classList.toggle("border-transparent", !actif);
+    lien.classList.toggle("text-green-900", actif);
+    if (actif) lien.setAttribute("aria-current", "location");
+    else lien.removeAttribute("aria-current");
+  }
+}
+
+window.addEventListener("scroll", actualiserNavigation, { passive: true });
+window.addEventListener("resize", actualiserNavigation);
+actualiserNavigation();

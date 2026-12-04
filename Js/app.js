@@ -1,4 +1,4 @@
-import { chargerPlantes } from "./inventory.js";
+import { chargerPlantes, lirePlantes, lireVille } from "./inventory.js";
 import { afficherPlantes } from "./ui.js";
 import { afficherStatistiques } from "./dashboard.js";
 import { initialiserGestion } from "./crud.js";
@@ -8,7 +8,8 @@ import { afficherMeteo, initialiserMeteo } from "./weather.js";
 const message = document.getElementById("message-plantes");
 try {
   message.textContent = "Chargement des plantes...";
-  const plantes = await chargerPlantes();
+  let plantes = lirePlantes();
+  if (plantes === null) plantes = await chargerPlantes();
   afficherPlantes(plantes);
   afficherStatistiques(plantes);
   initialiserGestion(plantes);
@@ -20,5 +21,5 @@ try {
   console.error(erreur);
 }
 
-afficherMeteo("Safi");
+afficherMeteo(lireVille());
 initialiserMeteo();

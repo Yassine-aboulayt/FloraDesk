@@ -1,4 +1,3 @@
-import { afficherStatistiques } from "./dashboard.js";
 import {
   validerNom,
   validerQuantite,
@@ -8,7 +7,9 @@ import {
   validerExposition,
 } from "./validation.js";
 import { ouvrirEdition, fermerEdition } from "./ui.js";
+import { afficherStatistiques } from "./dashboard.js";
 import { appliquerFiltres } from "./filters.js";
+import { sauvegarderPlantes } from "./inventory.js";
 
 const formulaire = document.getElementById("form-plante");
 const liste = document.getElementById("liste-plantes");
@@ -38,6 +39,7 @@ export function initialiserGestion(plantes) {
   boutonAjouter.disabled = false;
 
   function actualiser() {
+    sauvegarderPlantes(plantes);
     appliquerFiltres(plantes);
     afficherStatistiques(plantes);
   }

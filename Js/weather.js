@@ -1,3 +1,4 @@
+import { sauvegarderVille, lireVille } from "./inventory.js";
 const chargement = document.querySelector('#meteo [role="status"]');
 const erreur = document.querySelector('#meteo [role="alert"]');
 const contenu = document.querySelector("#meteo article");
@@ -72,6 +73,7 @@ export async function afficherMeteo(ville) {
     else
       conseil.textContent = "Bonnes conditions pour l'entretien des plantes.";
     contenu.hidden = false;
+    sauvegarderVille(ville);
   } catch (probleme) {
     if (recherche !== derniereRecherche) return;
     erreur.textContent = probleme.message;
@@ -82,7 +84,7 @@ export async function afficherMeteo(ville) {
   }
 }
 export function initialiserMeteo() {
-  villeSelectionnee.value = "Safi";
+  villeSelectionnee.value = lireVille();
   formulaire.addEventListener("submit", (evenement) => {
     evenement.preventDefault();
     const ville = villeSelectionnee.value.trim();

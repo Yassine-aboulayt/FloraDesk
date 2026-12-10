@@ -1,12 +1,21 @@
 export function afficherStatistiques(plantes) {
-  const references = plantes.filter((plante) => plante.quantity > 0).length;
-  const stock = plantes.reduce((total, plante) => total + plante.quantity, 0);
-  const valeur = plantes.reduce(
-    (total, plante) => total + plante.quantity * plante.price,
-    0,
+  const Refvalue = document.querySelector("#total-references");
+  const stockValue = document.querySelector("#total-stock");
+  const stockTotal = document.querySelector("#valeur-stock");
+
+  if (!Refvalue) return;
+
+  const statistiques = plantes.reduce((total, plant) => {
+      total.references++;
+      total.stock += plant.quantity;
+      total.prix += plant.price * plant.quantity;
+
+      return total;
+    },
+    { references: 0, stock: 0, prix: 0 }
   );
-  document.getElementById("total-references").textContent = references;
-  document.getElementById("total-stock").textContent = stock;
-  document.getElementById("valeur-stock").textContent =
-    valeur.toFixed(2) + " DH";
+
+  Refvalue.textContent = statistiques.references;
+  stockValue.textContent = statistiques.stock;
+  stockTotal.textContent = statistiques.prix;
 }

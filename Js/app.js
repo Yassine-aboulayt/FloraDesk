@@ -1,25 +1,17 @@
-import { chargerPlantes, lirePlantes, lireVille } from "./inventory.js";
+import { chargerPlantes } from "./inventory.js";
 import { afficherPlantes } from "./ui.js";
 import { afficherStatistiques } from "./dashboard.js";
 import { initialiserGestion } from "./crud.js";
 import { initialiserFiltres } from "./filters.js";
-import { afficherMeteo, initialiserMeteo } from "./weather.js";
+import { loadweather, searchcity } from "./weather.js";
 
-const message = document.getElementById("message-plantes");
-try {
-  message.textContent = "Chargement des plantes...";
-  let plantes = lirePlantes();
-  if (plantes === null) plantes = await chargerPlantes();
-  afficherPlantes(plantes);
-  afficherStatistiques(plantes);
-  initialiserGestion(plantes);
-  initialiserFiltres(plantes);
-  message.textContent = "";
-} catch (erreur) {
-  message.textContent =
-    "Impossible de charger les plantes. Veuillez réessayer.";
-  console.error(erreur);
+const plantes = await chargerPlantes();
+afficherStatistiques(plantes);
+afficherPlantes(plantes);
+initialiserGestion(plantes);
+initialiserFiltres(plantes);
+
+if (document.querySelector("#meteo form")) {
+  searchcity();
+  loadweather("Safi");
 }
-
-afficherMeteo(lireVille());
-initialiserMeteo();

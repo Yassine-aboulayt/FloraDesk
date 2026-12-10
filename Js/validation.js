@@ -1,47 +1,49 @@
-const regexNom = /^\p{L}+(?:[ '’-]\p{L}+)*$/u;
-const regexQuantite = /^[0-9]+$/;
-const regexPrix = /^\d+([,.]\d+)?$/;
-const regexImage = /^https?:\/\/\S+$/;
-const categories = [
-  "Plante d'intérieur",
-  "Aromatique",
-  "Arbre fruitier",
-  "Succulente",
-  "Plante ornementale",
-];
-const expositions = [
-  "Soleil",
-  "Plein soleil",
-  "Mi-ombre",
-  "Ombre",
-  "Lumière indirecte",
-];
+export function validation(plantes){
+    const nom =document.querySelector("#edit-name");
+    const scientifique = document.querySelector("#edit-scientific");
+    const formPlante = document.querySelector("#form-plante");
+    const quantity = document.querySelector("#edit-quantity")
+    const prix = document.querySelector("#edit-price")
+    const erreurTitre = document.querySelector("#edit-name-error")
+    const erreurScientifique = document.querySelector("#edit-scientific-error")
+    const erreurQuantite = document.querySelector("#edit-quantity-error")
+    const erreurPrix = document.querySelector("#edit-price-error")
+    
+    const regex = /^[A-Za-zÀ-ÿ ]+$/ ;
+    const regexQuantite = /^(0|[1-9]\d{0,3})$/;
+    const regexPrix = /^\d{1,6}(.\d{1,2})?$/;
+    
+    
+        if (!regex.test(nom.value.trim())) {
+          erreurTitre.textContent = "Le nom doit contenir uniquement des lettres et des espaces.";
+          return false;
+        }
+        if(!regex.test(scientifique.value.trim())){
+            erreurScientifique.textContent = "Saisissez un nom scientifique avec des lettres et des espaces.";
+            return false;
+        }
+         if (!regexQuantite.test(quantity.value.trim())) { 
+          erreurQuantite.textContent = "Saisissez un entier de 0 à 9999.";
+          return; 
+        }
+        if (!regexPrix.test(prix.value.trim())) {
+          erreurPrix.textContent = "Saisissez un prix valide.";
+           return; 
+          }
 
-export function validerNom(nom) {
-  const valeur = nom.trim();
-  return regexNom.test(valeur) && valeur.replace(/[^\p{L}]/gu, "").length >= 2;
-}
-export function validerQuantite(quantite) {
-  return regexQuantite.test(quantite.trim()) && Number.isSafeInteger(Number(quantite));
-}
-export function validerPrix(prix) {
-  return Number.isFinite(Number(prix)) && Number(prix) > 0 && regexPrix.test(prix.trim());
-}
-export function validerImage(image) {
-  const valeur = image.trim();
-  if (valeur === "") return true;
-  if (!regexImage.test(valeur)) return false;
-  try {
-    const url = new URL(valeur);
-    return (url.protocol === "http:" || url.protocol === "https:") &&
-      url.hostname !== "" && url.username === "" && url.password === "";
-  } catch {
-    return false;
-  }
-}
-export function validerCategorie(categorie) {
-  return categories.includes(categorie);
-}
-export function validerExposition(exposition) {
-  return expositions.includes(exposition);
+
+
+        
+        for (const plant of plantes) {
+          const nomDouble = plant.name.toLowerCase() === nom.value.trim().toLowerCase();
+          if (nomDouble && String(plant.id) !== formPlante.dataset.id) {
+          alert("Cette plante existe déjà.");
+          return false;
+        }
+      }
+      erreurTitre.textContent = "";
+      erreurQuantite.textContent = "";
+      erreurPrix.textContent = "";
+      erreurScientifique.textContent = "";
+      return true
 }

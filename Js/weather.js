@@ -1,94 +1,95 @@
-import { sauvegarderVille, lireVille } from "./inventory.js";
-const chargement = document.querySelector('#meteo [role="status"]');
-const erreur = document.querySelector('#meteo [role="alert"]');
-const contenu = document.querySelector("#meteo article");
-const valeurs = contenu.querySelectorAll(".font-bold.text-green-900");
-const conseil = contenu.querySelector(".bg-green-100 p");
-const formulaire = document.querySelector("#meteo form");
-const villeSelectionnee = document.getElementById("ville");
-export async function chercherCoordonnees(ville) {
-  const reponse = await fetch(
-    "https://geocoding-api.open-meteo.com/v1/search?name=" +
-      encodeURIComponent(ville) +
-      "&count=1&language=fr",
-  );
-  if (!reponse.ok) throw new Error("Erreur HTTP " + reponse.status);
-  const donnees = await reponse.json();
-  if (!Array.isArray(donnees.results) || donnees.results.length === 0)
-    throw new Error("Ville introuvable");
-  if (!Number.isFinite(donnees.results[0]?.latitude) ||
-      !Number.isFinite(donnees.results[0]?.longitude))
-    throw new Error("Coordonnées météo indisponibles");
-  return {
-    latitude: donnees.results[0].latitude,
-    longitude: donnees.results[0].longitude,
-  };
+export async function getweather(city)
+{
+    const api = `https://geocoding-api.open-meteo.com/v1/search?name=${(city)}&count=1&language=fr`;   
+    try{
+        const response = await fetch(api);
+        if(!response.ok){throw new Error()}
+        const results = await response.json();
+        if(!results.results || results.results.length === 0)
+        {
+            throw new Error("Ville introuvable");
+        }
+        return results.results[0];
+    }
+    catch(error)
+    {
+        throw error;
+    }
 }
-export async function chercherMeteo(latitude, longitude) {
-  const reponse = await fetch(
-    "https://api.open-meteo.com/v1/forecast?latitude=" +
-      latitude +
-      "&longitude=" +
-      longitude +
-      "&current=temperature_2m,wind_speed_10m&daily=precipitation_sum&forecast_days=1&timezone=auto",
-  );
-  if (!reponse.ok) throw new Error("Erreur HTTP " + reponse.status);
-  const donnees = await reponse.json();
-  if (!Number.isFinite(donnees.current?.temperature_2m) ||
-      !Number.isFinite(donnees.current?.wind_speed_10m) ||
-      !Number.isFinite(donnees.daily?.precipitation_sum?.[0]))
-    throw new Error("Données météo incomplètes");
-  return {
-    ...donnees.current,
-    precipitation: donnees.daily.precipitation_sum[0],
-  };
+export async function getforecast(longitude,latitude){
+    try{
+        const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m&daily=precipitation_sum&forecast_days=1&timezone=auto`)
+        if(!response.ok)
+            throw new Error(`HTTP Error ${response.status}`)
+        const data = await response.json();
+        console.log(data)
+        return {
+            temperature_2m: data.current.temperature_2m,
+            wind_speed_10m: data.current.wind_speed_10m,
+            precipitation: data.daily.precipitation_sum[0]
+        };
+    }
+    catch(err){
+        throw err
+    }
 }
-let derniereRecherche = 0;
-export async function afficherMeteo(ville) {
-  const recherche = ++derniereRecherche;
-  try {
-    chargement.hidden = false;
-    erreur.hidden = true;
-    contenu.hidden = true;
-    const coordonnees = await chercherCoordonnees(ville);
-    if (recherche !== derniereRecherche) return;
-    const meteo = await chercherMeteo(
-      coordonnees.latitude,
-      coordonnees.longitude,
-    );
-    if (recherche !== derniereRecherche) return;
-    valeurs[0].textContent = ville;
-    valeurs[1].textContent = meteo.temperature_2m + " °C";
-    valeurs[2].textContent = meteo.wind_speed_10m + " km/h";
-    valeurs[3].textContent = meteo.precipitation + " mm";
-    contenu.setAttribute("aria-label", "Conditions météo à " + ville);
-    if (meteo.precipitation > 0)
-      conseil.textContent = "Réduisez l'arrosage extérieur.";
-    else if (meteo.temperature_2m >= 30)
-      conseil.textContent = "Surveillez l'hydratation des plantes.";
-    else if (meteo.wind_speed_10m >= 40)
-      conseil.textContent = "Protégez les plantes fragiles.";
-    else if (meteo.temperature_2m <= 5)
-      conseil.textContent = "Protégez les plantes du froid.";
-    else
-      conseil.textContent = "Bonnes conditions pour l'entretien des plantes.";
-    contenu.hidden = false;
-    sauvegarderVille(ville);
-  } catch (probleme) {
-    if (recherche !== derniereRecherche) return;
-    erreur.textContent = probleme.message;
-    erreur.hidden = false;
-    contenu.hidden = true;
-  } finally {
-    if (recherche === derniereRecherche) chargement.hidden = true;
+
+export async function loadweather(city){
+    const chargeTexte = document.querySelector("#meteo [role=status]");
+    const erreurTexte = document.querySelector("#meteo [role=alert]");
+    const valeurs = document.querySelectorAll('#meteo article[aria-label="Conditions météo"] h3 + p');
+    const ville = valeurs[0];
+    const temperature = valeurs[1]
+    const vent = valeurs[2];
+    const precipitation = valeurs[3];
+
+    erreurTexte.textContent="";
+    erreurTexte.hidden = true;
+    chargeTexte.hidden = false;
+    try{
+        const cityData = await getweather(city);
+        const weatherData =await getforecast(cityData.longitude,cityData.latitude)
+        ville.textContent= cityData.name;
+        temperature.textContent = weatherData.temperature_2m + " °C";
+        vent.textContent = weatherData.wind_speed_10m + " km/h";
+        precipitation.textContent = weatherData.precipitation + " mm";
+
+        conseil(weatherData.precipitation);
+    } catch(error){
+        erreurTexte.textContent = error.message;
+        erreurTexte.hidden = false;
+        ville.textContent="--";
+        temperature.textContent = "--";
+        vent.textContent = "--";
+        precipitation.textContent = "--";
+    }finally{
+        chargeTexte.hidden = true;
+    }
+}
+
+function conseil(rainProbability) {
+  const advice = document.querySelector('#meteo article h3 + p.text-sm');
+
+  if (rainProbability <= 10) {
+    advice.textContent = "Temps sec : vérifiez l'humidité du sol et maintenez un arrosage régulier.";
+  } else if (rainProbability <= 30) {
+    advice.textContent = "Faible risque de pluie : surveillez les prévisions et l'humidité du sol.";
+  } else if (rainProbability <= 60) {
+    advice.textContent = "Risque modéré : adaptez l'arrosage aux précipitations attendues.";
+  } else if (rainProbability <= 80) {
+    advice.textContent = "Risque élevé : réduisez l'arrosage extérieur.";
+  } else {
+    advice.textContent = "Très fort risque de pluie : suspendez l'arrosage extérieur.";
   }
 }
-export function initialiserMeteo() {
-  villeSelectionnee.value = lireVille();
-  formulaire.addEventListener("submit", (evenement) => {
-    evenement.preventDefault();
-    const ville = villeSelectionnee.value.trim();
-    if (!ville) return;
-    afficherMeteo(ville);
-  });
+
+export function searchcity(){
+    const form = document.querySelector("#meteo form");
+    const cityInput = document.querySelector("#ville");
+    if(!form) return;
+
+    form.addEventListener("submit", e=>{
+        e.preventDefault();
+        loadweather(cityInput.value.trim())
+    })
 }
